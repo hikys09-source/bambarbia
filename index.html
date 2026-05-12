@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Бамбарбия | Ресторан в Железноводске</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FEFAF5;
+            color: #2C2B28;
+            scroll-behavior: smooth;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* header */
+        .header {
+            background: #1E2A2A;
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+        .logo span {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #ECD9B4;
+            letter-spacing: 1px;
+        }
+        .nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        .nav a {
+            text-decoration: none;
+            color: #F5E7D3;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav a:hover {
+            color: #E0B354;
+            border-bottom: 2px solid #E0B354;
+            padding-bottom: 4px;
+        }
+        /* buttons */
+        .btn {
+            display: inline-block;
+            background: #C17B2E;
+            color: white;
+            padding: 12px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            transition: 0.25s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            text-align: center;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #C17B2E;
+            color: #C17B2E;
+        }
+        .btn-outline:hover {
+            background: #C17B2E;
+            color: white;
+        }
+        .btn:hover {
+            background: #9B5E1F;
+            transform: scale(1.02);
+        }
+        /* hero - видеофон */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+        .hero-overlay {
+            position: relative;
+            z-index: 2;
+            background: rgba(0,0,0,0.55);
+            width: 100%;
+            padding: 60px 20px;
+        }
+        .hero-overlay h1 {
+            font-size: 64px;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+        }
+        .hero-overlay p {
+            font-size: 24px;
+            margin-bottom: 32px;
+        }
+        /* sections */
+        section {
+            padding: 80px 0;
+        }
+        .section-title {
+            font-size: 38px;
+            text-align: center;
+            margin-bottom: 48px;
+            color: #2C3E2B;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+        }
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #C17B2E;
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-text p {
+            margin-bottom: 18px;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+        .about-img img {
+            width: 100%;
+            border-radius: 28px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+        /* menu preview */
+        .menu-category {
+            margin-bottom: 50px;
+        }
+        .menu-category h3 {
+            font-size: 28px;
+            margin-bottom: 24px;
+            border-left: 6px solid #C17B2E;
+            padding-left: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+        .menu-items {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .menu-item {
+            border-bottom: 1px dashed #DECBA4;
+            padding-bottom: 12px;
+        }
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+        .menu-item-header h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        .price {
+            font-weight: 700;
+            color: #C17B2E;
+            font-size: 1.1rem;
+        }
+        .menu-item p {
+            color: #5f5b54;
+            font-size: 0.9rem;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 40px;
+            margin-top: 20px;
+        }
+        .full-menu-btn {
+            text-align: center;
+            margin-top: 30px;
+        }
+        /* gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+        }
+        .gallery-item {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-item p {
+            padding: 12px;
+            background: white;
+            text-align: center;
+            font-weight: 500;
+        }
+        /* features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .feature-card {
+            background: white;
+            padding: 28px 16px;
+            border-radius: 32px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.04);
+        }
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+        /* schedule */
+        .schedule-table {
+            max-width: 550px;
+            margin: 0 auto;
+            background: #FFF7ED;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+        }
+        .schedule-table td {
+            padding: 16px 24px;
+            border-bottom: 1px solid #E9DDCF;
+        }
+        /* contacts & form */
+        .contacts-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+        }
+        .contact-card {
+            background: white;
+            padding: 20px;
+            border-radius: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .contact-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #2C553C;
+        }
+        .contact-card a {
+            color: #C17B2E;
+            text-decoration: none;
+        }
+        .yandex-map {
+            border-radius: 28px;
+            overflow: hidden;
+            height: 320px;
+            width: 100%;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+        }
+        .yandex-map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .booking-form {
+            background: #F4ECDF;
+            border-radius: 40px;
+            padding: 40px 30px;
+            margin-top: 20px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+        .form-grid input, .form-grid select, .form-grid textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #E2D5C2;
+            border-radius: 60px;
+            font-family: 'Inter', sans-serif;
+            background: white;
+            font-size: 1rem;
+        }
+        .form-grid textarea {
+            border-radius: 24px;
+            resize: vertical;
+        }
+        .form-note {
+            font-size: 0.8rem;
+            margin-top: 18px;
+            text-align: center;
+        }
+        /* footer */
+        .footer {
+            background: #1E2A2A;
+            color: #ECD9B4;
+            padding: 40px 0 24px;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .footer-col p, .footer-col a {
+            color: #DBCFAE;
+            text-decoration: none;
+        }
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #3F4E3E;
+            padding-top: 24px;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 800px) {
+            .hero-overlay h1 { font-size: 42px; }
+            .hero-overlay p { font-size: 20px; }
+            .about-grid, .contacts-wrapper { grid-template-columns: 1fr; }
+            .header .container { flex-direction: column; }
+            .nav ul { justify-content: center; }
+            section { padding: 55px 0; }
+            .section-title { font-size: 32px; }
+        }
+        @media (max-width: 500px) {
+            .menu-item-header { flex-direction: column; gap: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <div class="logo">
+            <!-- Логотип: images/logo.png (рекомендуемый размер 200x200) -->
+            <img src="images/logo.png" alt="Бамбарбия">
+            <span>Бамбарбия</span>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#menu">Меню</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- Hero с видеофоном -->
+    <section id="home" class="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <!-- Видео: video/restaurant.mp4 или можно переименовать в hero-video.mp4 -->
+            <source src="video/hero-bg.mp4" type="video/mp4">
+            <!-- Если видео нет, покажется картинка -->
+        </video>
+        <div class="hero-overlay">
+            <h1>Бамбарбия</h1>
+            <p>Кино, вкус и атмосфера «Кавказской пленницы»</p>
+            <a href="#booking" class="btn">Забронировать столик</a>
+        </div>
+    </section>
+
+    <!-- О ресторане -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">История в кадрах</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p><strong>Ресторан «Бамбарбия»</strong> в Железноводске – это место, где оживает советское кино. Вдохновлённые комедией «Кавказская пленница», мы создали пространство с живым джазом, кадрами из фильма и тёплой атмосферой.</p>
+                    <p>У нас богатая винная карта (более 150 наименований), просторный танцпол, банкетный зал до 70 гостей и летняя терраса. Кухня объединяет традиции Кавказа, Грузии, Европы, Латинской Америки и Мексики.</p>
+                </div>
+                <div class="about-img">
+                    <img src="images/interior.jpg" alt="Интерьер ресторана Бамбарбия">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section style="padding-top: 0;">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card"><div class="feature-icon">🍷</div><h4>150+ вин</h4><p>Авторские настойки, винная карта</p></div>
+                <div class="feature-card"><div class="feature-icon">💃</div><h4>Танцпол</h4><p>Живая музыка по выходным</p></div>
+                <div class="feature-card"><div class="feature-icon">🌿</div><h4>Летняя терраса</h4><p>Свежий воздух и лёгкое меню</p></div>
+                <div class="feature-card"><div class="feature-icon">🎬</div><h4>Киноатмосфера</h4><p>Кадры из «Кавказской пленницы»</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Меню -->
+    <section id="menu">
+        <div class="container">
+            <h2 class="section-title">Наше меню</h2>
+            <div class="menu-grid">
+                <!-- Кавказская & грузинская -->
+                <div class="menu-category">
+                    <h3>🥙 Кавказ & Грузия</h3>
+                    <div class="menu-items">
+                        <div class="menu-item"><div class="menu-item-header"><h4>Хачапури по-аджарски</h4><span class="price">650 ₽</span></div><p>Лодочка из теста с сулугуни, маслом и яйцом</p></div>
+                        <div class="menu-item"><div class="menu-item-header"><h4>Сациви из курицы</h4><span class="price">790 ₽</span></div><p>Ореховый соус, пряности</p></div>
+                        <div class="menu-item"><div class="menu-item-header"><h4>Хинкали (5 шт)</h4><span class="price">470 ₽</span></div><p>Сочные с мясом и бульоном</p></div>
+                        <div class="menu-item"><div class="menu-item-header"><h4>Люля-кебаб</h4><span class="price">890 ₽</span></div><p>Баранина, лаваш, соус</p></div>
+                    </div>
+                </div>
+                <!-- Европа + Мексика -->
+                <div class="menu-category">
+                    <h3>🍽️ Европа & Мексика</h3>
+                    <div class="menu-items">
+                        <div class="menu-item"><div class="menu-item-header"><h4>Стейк Рибай 300г</h4><span class="price">2490 ₽</span></div><p>Мраморная говядина, картофель гратин</p></div>
+                        <div class="menu-item"><div class="menu-item-header"><h4>Тако с говядиной</h4><span class="price">390 ₽</span></div><p>Тортилья, сальса, авокадо</p></div>
+                        <div class="menu-item"><div class="menu-item-header"><h4>Буррито с курицей</h4><span class="price">590 ₽</span></div><p>Рис, фасоль, сыр, сальса верде</p></div>
+                        <div class="menu-item"><div class="menu-item-header"><h4>Кесадилья с морепродуктами</h4><span class="price">750 ₽</span></div><p>Креветки, мидии, сырная смесь</p></div>
+                    </div>
+                </div>
+                <!-- Летнее меню + десерты -->
+                <div class="menu-category">
+                    <h3>☀️ Летнее & Десерты</h3>
+                    <div class="menu-items">
+                        <div class="menu-item"><div class="menu-item-header"><h4>Гаспачо</h4><span class="price">430 ₽</span></div><p>Холодный томатный суп</p></div>
+                        <div class="menu-item"><div class="menu-item-header"><h4>Цезарь с креветками</h4><span class="price">620 ₽</span></div><p>Римский салат, пармезан</p></div>
+                        <div class="menu-item"><div class="menu-item-header"><h4>Медовик</h4><span class="price">480 ₽</span></div><p>Домашний, с кремом и орехами</p></div>
+                        <div class="menu-item"><div class="menu-item-header"><h4>Чуррос с шоколадом</h4><span class="price">390 ₽</span></div><p>Испанские пончики</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="full-menu-btn">
+                <a href="#contacts" class="btn btn-outline">Полное меню у администратора</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section id="gallery" style="background: #FEF6EC;">
+        <div class="container">
+            <h2 class="section-title">Атмосфера в кадрах</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="images/gallery1.jpg" alt="Барная стойка"><p>Барная стойка</p></div>
+                <div class="gallery-item"><img src="images/gallery2.jpg" alt="Летняя терраса"><p>Летняя терраса</p></div>
+                <div class="gallery-item"><img src="images/gallery3.jpg" alt="Хачапури"><p>Хачапури по-аджарски</p></div>
+                <div class="gallery-item"><img src="images/gallery4.jpg" alt="Сациви"><p>Сациви</p></div>
+                <div class="gallery-item"><img src="images/gallery5.jpg" alt="Банкетный зал"><p>Банкетный зал</p></div>
+                <div class="gallery-item"><img src="images/gallery6.jpg" alt="Кинокадры"><p>Кинокадры в интерьере</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Часы работы -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Часы работы</h2>
+            <table class="schedule-table">
+                <tr><td>Понедельник — Пятница</td><td><strong>11:00 – 23:00</strong></td></tr>
+                <tr><td>Суббота — Воскресенье</td><td><strong>11:00 – 00:00</strong></td></tr>
+                <tr><td>Летняя терраса</td><td><strong>11:00 – 23:00</strong> (ежедневно)</td></tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- Контакты и форма бронирования -->
+    <section id="contacts">
+        <div class="container">
+            <h2 class="section-title">Связь и бронирование</h2>
+            <div class="contacts-wrapper">
+                <div>
+                    <div class="contact-card">
+                        <h4>📍 Адрес</h4>
+                        <p>Ставропольский край, г. Железноводск,<br> ул. Чайковского, 1</p>
+                    </div>
+                    <div class="contact-card">
+                        <h4>📞 Телефон</h4>
+                        <p><a href="tel:+79054497722">+7 (905) 449-77-22</a></p>
+                    </div>
+                    <div class="contact-card">
+                        <h4>💳 Оплата</h4>
+                        <p>Наличные, карта, QR-код (СБП)</p>
+                    </div>
+                </div>
+                <div>
+                    <div class="yandex-map">
+                        <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A5f8e3a6c7b9d4e1a2f3c5b7d9e1a4f6c8b2a4d6e8f0c2a4b6c8d0e2f4g6h8j0k&mode=search&text=%D0%96%D0%B5%D0%BB%D0%B5%D0%B7%D0%BD%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A7%D0%B0%D0%B9%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%201&z=17" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Форма бронирования -->
+            <div id="booking" class="booking-form">
+                <h3 style="text-align: center; margin-bottom: 20px; font-family: 'Playfair Display';">Забронировать столик</h3>
+                <form action="#" method="post">
+                    <div class="form-grid">
+                        <input type="text" placeholder="Ваше имя" required>
+                        <input type="tel" placeholder="Телефон" required>
+                        <input type="date" placeholder="Дата">
+                        <input type="time" placeholder="Время">
+                        <select>
+                            <option>2 гостя</option><option>3-4 гостя</option><option>5-6 гостей</option><option>7-10 гостей</option><option>Больше 10</option>
+                        </select>
+                        <textarea rows="2" placeholder="Пожелания (отдельный столик, детское кресло, банкет…)"></textarea>
+                    </div>
+                    <div style="text-align: center;">
+                        <button type="submit" class="btn">Отправить бронь</button>
+                        <p class="form-note">Администратор свяжется с вами для подтверждения</p>
+                    </div>
+                </form>
+                <p style="text-align: center; margin-top: 10px;">📞 Или звоните: <strong>+7 (905) 449-77-22</strong></p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>Бамбарбия</h4>
+                <p>Кино, кухня, любовь</p>
+                <p>ул. Чайковского 1, Железноводск</p>
+            </div>
+            <div class="footer-col">
+                <h4>Навигация</h4>
+                <p><a href="#home">Главная</a></p>
+                <p><a href="#about">О нас</a></p>
+                <p><a href="#menu">Меню</a></p>
+                <p><a href="#gallery">Галерея</a></p>
+                <p><a href="#contacts">Контакты</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <p>📞 +7 (905) 449-77-22</p>
+                <p>✉️ info@bambarbia.ru</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Ресторан «Бамбарбия». Все права защищены.</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
